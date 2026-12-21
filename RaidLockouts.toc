@@ -1,0 +1,31 @@
+## Interface: 30300
+## Title: Raid Lockouts
+## Notes: Raid and dungeon lockouts of all your characters, daily random heroic, weekly raid quest and the 5-instances-per-hour limit. Shows in Titan Panel, ElvUI info texts and on the minimap.
+## Author: Kostas
+## Version: 1.0.0
+## X-Category: Information
+## SavedVariables: RaidLockoutsDB
+## OptionalDeps: SavedInstances
+
+# Libraries (LibDataBroker lets Titan Panel / ElvUI show the addon)
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+
+# Load order matters: Core first, modules, then the UI that uses them, then commands.
+Core.lua
+Modules\Characters.lua
+Modules\Resets.lua
+Modules\Lockouts.lua
+Modules\Import.lua
+Modules\Dailies.lua
+Modules\InstanceLimit.lua
+Modules\Overview.lua
+Modules\Debug.lua
+Modules\VersionCheck.lua
+UI\UpdatePopup.lua
+UI\Grid.lua
+UI\Broker.lua
+UI\MinimapButton.lua
+UI\Options.lua
+Commands.lua
