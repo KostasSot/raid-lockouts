@@ -41,8 +41,11 @@ function Overview.Build()
     local now = time()
     local daily, weekly = ns.Resets.NextDaily(), ns.Resets.NextWeekly()
     local count, wait = ns.InstanceLimit.Status()
+    local weeklyID = ns.Dailies.CurrentWeekly()
     return {
         chars = chars, raids = raids, dungeons = dungeons,
+        weeklyBoss = weeklyID and ns.Dailies.WEEKLY_QUESTS[weeklyID], -- this week's quest
+
         daily = daily and daily - now, weekly = weekly and weekly - now,
         limitCount = count, limitWait = wait,
     }

@@ -2,7 +2,7 @@
 ## Title: Raid Lockouts
 ## Notes: Raid and dungeon lockouts of all your characters, daily random heroic, weekly raid quest and the 5-instances-per-hour limit. Shows in Titan Panel, ElvUI info texts and on the minimap.
 ## Author: Kostas
-## Version: 1.0.0
+## Version: 1.0.1
 ## X-Category: Information
 ## SavedVariables: RaidLockoutsDB
 ## OptionalDeps: SavedInstances

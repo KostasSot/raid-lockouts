@@ -12,7 +12,9 @@ ns.Resets = Resets
 
 local DAY, WEEK = 86400, 7 * 86400
 
-local function Realm(realm)
+-- Per-realm table in ns.db.realms (created on first use). Also holds the
+-- current weekly raid quest, see Modules\Dailies.lua.
+function Resets.Realm(realm)
     realm = realm or ns.realm
     local r = ns.db.realms[realm]
     if not r then
@@ -31,14 +33,14 @@ end
 
 -- Time (time() based) of the next daily reset, nil if unknown.
 function Resets.NextDaily(realm)
-    local r = Realm(realm)
+    local r = Resets.Realm(realm)
     r.daily = Forward(r.daily, DAY)
     return r.daily
 end
 
 -- Time of the next weekly reset, nil if not learned yet.
 function Resets.NextWeekly(realm)
-    local r = Realm(realm)
+    local r = Resets.Realm(realm)
     r.weekly = Forward(r.weekly, WEEK)
     return r.weekly
 end
@@ -47,14 +49,14 @@ end
 function Resets.LearnWeekly(expires)
     local now = time()
     if expires > now and expires - now <= WEEK + 60 then
-        Realm().weekly = expires
+        Resets.Realm().weekly = expires
     end
 end
 
 local function UpdateDaily()
     local left = GetQuestResetTime()
     if left and left > 0 then
-        Realm().daily = time() + left
+        Resets.Realm().daily = time() + left
     end
 end
 

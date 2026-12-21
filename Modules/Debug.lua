@@ -48,6 +48,13 @@ function Debug.Run()
         local id = link and tonumber(link:match("|Hquest:(%d+)"))
         if not isHeader and ns.Dailies.IsWeekly(id, title) then Log("Weekly in log: %s %s", tostring(id), title) end
     end
+    local cw, near = ns.Dailies.completedWeekly, ns.Dailies.completedNear
+    Log("Completed quests query: weekly=%s  ids 24500-24700=%s",
+        cw and (#cw > 0 and table.concat(cw, ",") or "none") or "no answer yet",
+        near and (#near > 0 and table.concat(near, ",") or "none") or "-")
+    local cur = ns.Dailies.CurrentWeekly()
+    Log("This week's weekly: %s %s (from %s)", tostring(cur), tostring(cur and ns.Dailies.WEEKLY_QUESTS[cur]),
+        cur and (ns.Resets.Realm().weeklyQuestFrom or "this client") or "-")
 
     local count, wait = ns.InstanceLimit.Status()
     Log("Instances last hour: %d (wait %s)", count, tostring(wait))
@@ -61,6 +68,11 @@ function Debug.Run()
     Log("Stored characters:")
     for _, c in ipairs(ns.Characters.List(true)) do
         local w, wt = ns.Dailies.Weekly(c)
+        local seen = {}
+        for id, weekEnd in pairs(c.weekly and c.weekly.seen or {}) do
+            tinsert(seen, id .. (weekEnd > time() and "(this week)" or "(old)"))
+        end
+        wt = tostring(wt) .. " seen=" .. table.concat(seen, ",")
         Log("  %s - %s lvl%s %s hidden=%s lockouts=%d randomHeroic=%s weekly=%s %s",
             c.name, c.realm, tostring(c.level), tostring(c.class), tostring(c.hidden),
             ns.Lockouts.Count(c), tostring(ns.Dailies.RandomHeroicDone(c)), tostring(w), tostring(wt))

@@ -161,7 +161,8 @@ local function BuildLines()
     end
 
     tinsert(lines, Section("Daily & weekly", n))
-    local random, weekly = { "Random heroic" }, { "Weekly raid quest" }
+    local weeklyLabel = o.weeklyBoss and ("Weekly: |cffffffff" .. o.weeklyBoss .. "|r") or "Weekly raid quest"
+    local random, weekly = { "Random heroic" }, { weeklyLabel }
     for i, c in ipairs(o.chars) do
         if c.level and c.level < ns.MAX_LEVEL then
             random[i + 1], weekly[i + 1] = "", ""
@@ -169,11 +170,15 @@ local function BuildLines()
             random[i + 1] = ns.Dailies.RandomHeroicDone(c) and (GREEN .. "Done|r") or (GREY .. "-|r")
             local state = ns.Dailies.Weekly(c)
             weekly[i + 1] = (state == "done" and (GREEN .. "Done|r"))
-                or (state == "inLog" and (YELLOW .. "In log|r")) or (GREY .. "-|r")
+                or (state == "inLog" and (YELLOW .. "In log|r"))
+                or (state == "unknown" and "|cffaaaaaa?|r") or (GREY .. "-|r")
         end
     end
     tinsert(lines, { cells = random })
     tinsert(lines, { cells = weekly, gap = 6 })
+    if not o.weeklyBoss then
+        tinsert(lines, { text = "|cff888888This week's weekly isn't known yet: it's learned when any character picks it up from Archmage Lan'dalock|r" })
+    end
 
     tinsert(lines, { text = string.format("Daily reset: |cffffffff%s|r    Weekly reset: |cffffffff%s|r",
         o.daily and ns.FormatTime(o.daily) or "?",
