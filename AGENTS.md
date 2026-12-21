@@ -22,7 +22,7 @@ The repository root **is** the addon folder. Locally it must be cloned to
 | `Modules/Characters.lua` | One entry per character in `ns.db.chars`, visible list, hide/forget (`ns.Characters`) |
 | `Modules/Resets.lua` | Next daily/weekly reset per realm (`ns.Resets`) |
 | `Modules/Lockouts.lua` | Reads saved instances of the logged-in character (`ns.Lockouts`) |
-| `Modules/Dailies.lua` | Daily random heroic + weekly raid quest (`ns.Dailies`) |
+| `Modules/Dailies.lua` | Daily random heroic + weekly raid quest; shares this week's quest with the guild (`RLO`, `WEEKLY:`) (`ns.Dailies`) |
 | `Modules/InstanceLimit.lua` | Instances entered in the last hour (`ns.InstanceLimit`) |
 | `Modules/Overview.lua` | Puts all data together for display (`ns.Overview.Build()`) |
 | `Modules/Debug.lua` | `/lockouts debug` diagnostics dump (`ns.Debug`) |

@@ -13,7 +13,9 @@ config errors.
 - **Characters × instances table**, class-coloured, the character you're on first.
 - **Daily random heroic**: done today or not, per character.
 - **Weekly raid quest** (Archmage Lan'dalock, "... Must Die!"): done this week, in your quest log,
-  or not taken, per character.
+  or not taken, per character. Only this week's quest counts; the addon learns which one it is when
+  you pick it up, hand it in or talk to Lan'dalock on any character, or from a guildmate who
+  also uses Raid Lockouts. Nothing to type.
 - **5 instances per hour limit**: how many instances you've entered in the last hour and when you
   can enter the next one.
 - **Reset countdowns**: next daily and weekly reset.
@@ -47,6 +49,7 @@ If you used SavedInstances before, you can disable it.
 | `/lockouts` or `/rlo` | Open / close the lockout window |
 | `/lockouts options` | Options panel |
 | `/lockouts minimap` | Show / hide the minimap button |
+| `/lockouts weekly <boss>` | Tell the addon this week's weekly raid quest, e.g. `/lockouts weekly marrowgar` (usually learned automatically) |
 | `/lockouts version` | Your version and how to update |
 | `/lockouts debug` | Save diagnostics (for bug reports) |
 
